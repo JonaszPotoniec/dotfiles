@@ -156,14 +156,12 @@ hl.config({
 
     -- See https://wiki.hypr.land/configuring/layouts/dwindle-layout/
     dwindle = {
-        special_scale_factor = 0.8,
         preserve_split       = true,
     },
 
     -- See https://wiki.hypr.land/configuring/layouts/master-layout/
     master = {
         new_status           = "master",
-        special_scale_factor = 0.8,
     },
 
     -- https://wiki.hypr.land/configuring/core/config-options/#misc
@@ -438,6 +436,10 @@ hl.window_rule({
 -- Smart gaps
 hl.workspace_rule({ workspace = "w[tv1-10]", gaps_out = 5, gaps_in = 3 })
 hl.workspace_rule({ workspace = "f[1]",      gaps_out = 5, gaps_in = 3 })
+
+-- Special workspaces: replaces the deprecated {dwindle,master}.special_scale_factor = 0.8.
+-- 10% margin each side of DP-1's 3440x1400 usable area.
+hl.workspace_rule({ workspace = "s[true]", gaps_out = { top = 140, right = 344, bottom = 140, left = 344 } })
 
 -- Uncomment to pin specific workspaces to monitors:
 -- hl.workspace_rule({ workspace = "1", default = true, monitor = "DP-1" })
